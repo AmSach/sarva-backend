@@ -15,7 +15,7 @@ DATABASE_URL = os.environ.get(
 )
 engine = create_engine(DATABASE_URL, pool_pre_ping=True, pool_size=5)
 
-app = FastAPI(title="ComputePool API", version="0.1.0")
+app = FastAPI(title="Sarva API", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
@@ -42,7 +42,7 @@ def audit(db: Session, log_type: str, data: dict):
 # ── STATUS ────────────────────────────────────────────────
 @app.get("/status")
 def status_endpoint():
-    return {"name": "ComputePool API", "version": "0.1.0", "status": "running"}
+    return {"name": "Sarva API", "version": "0.1.0", "status": "running"}
 
 # ── AUTH ─────────────────────────────────────────────────
 @app.post("/auth/register")
